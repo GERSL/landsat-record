@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Landsat record | GERS Laboratory</title>
+<meta name="description" content="Hear one Landsat pixel from 1972 to 2026. Its satellite images are wound into a music record: one turn is one year, and seven spectral bands play seven instruments.">
+<meta property="og:title" content="The Landsat record">
+<meta property="og:description" content="One Landsat pixel, 54 years, seven bands as seven instruments. Press play and hear open water become land.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://gersl.github.io/landsat-record/img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="img/icon.png">
+<link rel="preload" href="fonts/sorts-mill-goudy-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:'Sorts Mill Goudy';font-weight:400;font-display:swap;src:url(fonts/sorts-mill-goudy-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'IBM Plex Sans';font-weight:400;font-display:swap;src:url(fonts/ibm-plex-sans-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'IBM Plex Sans';font-weight:500;font-display:swap;src:url(fonts/ibm-plex-sans-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'IBM Plex Sans';font-weight:600;font-display:swap;src:url(fonts/ibm-plex-sans-latin-600-normal.woff2) format('woff2')}
+</style>
+<style>
+/* one night palette for both themes: deep navy ground, coral for the one thing to press, band colours only on marks */
+:root{color-scheme:dark;--bg:#000f2e;--panel:#07183c;--line:#23375f;--ink:#eaf2f7;--soft:#b9cad8;--coral:#ff5a3d;--gold:#ffb84d;--serif:'Sorts Mill Goudy',Georgia,serif}
+/* the lab's name on top, as on the lab's website */
+.lab{font-family:var(--serif)}
+.lab .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:12px;padding-bottom:6px}
+.lab a{color:var(--ink);text-decoration:none}
+.brand{display:flex;align-items:center;gap:10px;min-height:56px}.brand img{display:block;width:52px;height:52px}.brand b{font-weight:400;font-size:38px;line-height:1;letter-spacing:.02em}
+.brand span{border-left:1px solid #47618f;padding-left:14px;margin-left:6px;font-size:17px;line-height:1.2;display:none}
+.home{font-size:18px;min-height:44px;display:flex;align-items:center;text-align:right}.home span,.foot a{border-bottom:1.5px solid var(--gold)}
+@media (min-width:700px){.brand span{display:block}.brand img{width:60px;height:60px}.brand b{font-size:44px}.home{font-size:20px}}
+.foot{border-top:1px solid var(--line);font-family:var(--serif);font-size:18px}.foot .wrap{padding-top:28px;padding-bottom:44px;display:grid;gap:10px}
+.foot a{color:var(--ink);text-decoration:none}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'IBM Plex Sans',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(38px,5.4vw,60px)}h2{font-size:clamp(29px,3.4vw,38px)}h3{font-size:24px}
+p{margin:0;max-width:66ch}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+section{padding:44px 0}
+button,select,input,summary{font:inherit;color:inherit}
+button,select{min-height:44px;border-radius:22px;border:1px solid #47618f;background:transparent;padding:0 18px;cursor:pointer}
+select{background:var(--panel);padding:0 12px;border-radius:10px}
+button:hover,select:hover{border-color:var(--ink)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+button[aria-pressed=true],.chips input:checked+span{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.quiet{color:var(--soft)}
+input[type=range]{width:100%;height:44px;accent-color:var(--coral);cursor:pointer;margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;border:0;margin:0;padding:0}
+.chips label{position:relative}.chips input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.chips span{display:flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid #47618f;border-radius:22px}
+.chips input:focus-visible+span{outline:3px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.first{display:grid;grid-template-columns:minmax(0,1fr);align-items:center;padding-top:18px;padding-bottom:8px}
+.first .text{display:grid;gap:14px}
+.stage{position:relative;width:100%;aspect-ratio:1/1;max-height:min(62vh,720px);touch-action:pan-y}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab}
+.stage canvas.held{cursor:grabbing}
+.say{position:absolute;left:0;right:0;bottom:4%;text-align:center;font:clamp(20px,2.6vw,30px)/1.15 var(--serif);pointer-events:none;transition:opacity .5s;text-shadow:0 0 18px #000f2e,0 0 6px #000f2e}
+.say b{display:block;font-weight:400;font-size:1.9em}
+.go{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+#play{min-height:56px;border-radius:28px;padding:0 28px;background:var(--coral);border-color:var(--coral);color:#1d0500;font-weight:600;font-size:18px}
+#play:hover{background:#ff7359}
+.now{display:grid;grid-template-columns:auto 1fr;gap:0 16px;align-items:baseline;border-top:1px solid var(--line);padding-top:10px;font-variant-numeric:tabular-nums}
+.now b{font:400 40px/1 var(--serif);grid-row:span 2}
+.first label.r{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center}
+@media (min-width:900px){.first{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px;padding-top:0}.first .stage{order:2;aspect-ratio:auto;height:min(92vh,760px);max-height:none}.first .text{gap:18px}}
+</style>
+<header class="lab"><div class="wrap">
+  <a class="brand" href="https://gerslab.cahnr.uconn.edu/" aria-label="Global Environmental Remote Sensing Laboratory"><img src="img/gers-logo.png" alt="" width="60" height="60"><b>GERS</b><span>Global Environmental<br>Remote Sensing Laboratory</span></a>
+  <a class="home" href="https://gerslab.cahnr.uconn.edu/"><span>Our website</span></a>
+</div></header>
+<main>
+<div class="wrap first">
+  <div class="stage" id="stage">
+    <canvas id="disk" aria-label="A round record made of 1,919 colored pieces, one for each satellite image. The center is 1972, the edge is 2026. Drag to turn it, tap a ring to jump there." role="img"></canvas>
+    <div class="say" id="say" aria-hidden="true"></div>
+  </div>
+  <div class="text">
+    <h1>The Landsat record</h1>
+    <p>This is one Landsat pixel in the Wax Lake Delta, Louisiana. Satellites have looked at it <span id="nlook">1,919</span> times since 1972. We wound those looks into a record: one turn is one year. Press play and hear open water become land.</p>
+    <div class="go"><button id="play" type="button">Play the record</button><button id="again" type="button">Show how it is made</button></div>
+    <div class="now" aria-live="off"><b id="nyear">1972</b><span id="ncover">Open water</span><span id="nlooks" class="quiet">Ready to play</span></div>
+    <label class="r" for="seek"><span>1972</span><input id="seek" type="range" min="0" max="1000" value="0" aria-label="Place on the record"></label>
+    <fieldset class="chips" id="speed"><legend class="quiet" style="padding:0 0 6px">Turns a minute</legend></fieldset>
+    <label for="paint">The record shows <select id="paint"><option value="-1">the colors of the images</option></select></label>
+  </div>
+</div>
+
+<style>
+.players{display:grid;gap:0;margin-top:20px;border-top:1px solid var(--line)}
+.pl{display:grid;grid-template-columns:14px minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.pl .dot{width:14px;height:14px;border-radius:50%}
+.pl .nm{font-weight:600}
+.pl .val{font-variant-numeric:tabular-nums;text-align:right}
+.pl .bar{grid-column:2/-1;height:8px;border-radius:4px;background:#13264d;overflow:hidden}
+.pl .bar i{display:block;height:100%;width:0;border-radius:0 4px 4px 0}
+.pl .ctl{grid-column:2/-1;display:flex;flex-wrap:wrap;gap:8px}
+.pl.off{opacity:.55}
+@media (min-width:900px){.pl{grid-template-columns:14px 190px minmax(0,1fr) 150px auto}.pl .bar,.pl .ctl{grid-column:auto}}
+.two{display:grid;gap:14px 40px;grid-template-columns:minmax(0,1fr)}
+@media (min-width:900px){.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+</style>
+<section>
+  <div class="wrap">
+    <h2>Seven bands, seven players</h2>
+    <p class="quiet" style="margin-top:10px">Each spectral band of Landsat plays its own instrument. A brighter value plays a higher note. Pick who plays what, or open a card to see how a value becomes a note.</p>
+    <fieldset class="chips" id="sets" style="margin-top:16px"><legend class="quiet" style="padding:0 0 6px">Quick choice</legend></fieldset>
+    <div class="players" id="players"></div>
+  </div>
+</section>
+
+<style>
+.score{background:var(--panel)}
+.scorebox{position:relative;margin-top:18px}
+#sheet{display:block;width:100%;height:430px;cursor:pointer;touch-action:pan-y}
+#tip{position:absolute;pointer-events:none;background:#eaf2f7;color:#00112f;border-radius:10px;padding:8px 12px;font-size:14px;line-height:1.35;display:none;white-space:nowrap;font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums;width:100%}
+th,td{padding:7px 10px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+summary{min-height:44px;display:flex;align-items:center;cursor:pointer}
+</style>
+<section class="score">
+  <div class="wrap">
+    <h2 id="scoretitle">The score: 54 years on seven lines</h2>
+    <p class="quiet" style="margin-top:10px">Every bright dot is a note, and a higher dot is a higher note. Pale dots repeat the note before, so they stay silent. Click anywhere to listen from there.</p>
+    <div class="scorebox"><canvas id="sheet" role="img" aria-label="Notes of the seven bands from 1972 to 2026. All lines are low and calm over open water. After 1995 the near infrared line starts to swing with the seasons, and after 2003 it swings widely every year."></canvas><div id="tip"></div></div>
+    <details style="margin-top:12px"><summary>Show the numbers, year by year</summary><div class="scroll"><table id="years"></table></div></details>
+  </div>
+</section>
+
+<section>
+  <div class="wrap two">
+    <div>
+      <h2>Make your own version</h2>
+      <p class="quiet" style="margin-top:10px">The data stay the same. You change how they are played.</p>
+      <div class="go" style="margin-top:16px"><button id="dice" type="button">Surprise me</button><button id="reset" type="button">Back to our version</button></div>
+    </div>
+    <div style="display:grid;gap:18px">
+      <fieldset class="chips" id="moods"><legend class="quiet" style="padding:0 0 6px">Mood (the scale)</legend></fieldset>
+      <fieldset class="chips" id="busy"><legend class="quiet" style="padding:0 0 6px">Notes in a year</legend></fieldset>
+      <fieldset class="chips" id="parts"><legend class="quiet" style="padding:0 0 6px">Part of the record</legend></fieldset>
+      <label for="reach">Reach: <span id="reachv"></span><input id="reach" type="range" min="8" max="26" value="18"></label>
+      <label for="echo">Echo: <span id="echov"></span><input id="echo" type="range" min="0" max="100" value="45"></label>
+      <label for="vol">Loudness<input id="vol" type="range" min="0" max="100" value="80"></label>
+    </div>
+  </div>
+</section>
+
+<section class="score">
+  <div class="wrap">
+    <h2>What is data, and what we chose</h2>
+    <div class="two" style="margin-top:20px">
+      <div><h3>From the data</h3>
+        <ul id="fromdata"><li>Which note plays: the average value of the clear images in that month or season</li><li>When it plays: one turn of the record is one year</li><li>How loud it is: more clear images make a louder note</li><li>Silence: no clear image, no note. A band also waits while its value stays on the same step</li><li>Soft brushes: one for each cloudy image</li><li>The heartbeat at New Year: stronger when near infrared swings more within that year</li></ul></div>
+      <div><h3>Our choice</h3>
+        <ul><li>The scale: five notes that always sound good together</li><li>The step: every 0.025 of reflectance, or every 2.5 °C, is one note higher</li><li>The home note and the instrument of each band</li><li>Which band plays on which month, so that they do not cover each other</li><li>The echo and the room</li></ul></div>
+    </div>
+    <p class="quiet" style="margin-top:26px" id="credit">Data: Landsat Collection 2 from the U.S. Geological Survey, read through the Microsoft Planetary Computer. 1982 to 2026 is surface reflectance and surface temperature. The older scanner images are top-of-atmosphere reflectance, so the first years are not fully comparable with the later ones. Piano, harp, guitar, flute and cello sounds: tonejs-instruments, CC BY 3.0. The other instruments are computed.</p>
+  </div>
+</section>
+</main>
+<footer class="foot"><div class="wrap">
+  <p>Global Environmental Remote Sensing Laboratory, Department of Natural Resources and the Environment, University of Connecticut</p>
+  <p><a href="https://gerslab.cahnr.uconn.edu/">Our website</a> &nbsp; <a href="https://github.com/GERSL/landsat-record">Code and data on GitHub</a></p>
+</div></footer>
+
+<style>
+dialog{background:var(--panel);color:var(--ink);border:1px solid #47618f;border-radius:18px;padding:0;width:min(720px,calc(100vw - 24px));max-height:calc(100vh - 24px);overflow:auto}
+dialog::backdrop{background:#000a20b8}
+.card{padding:22px;display:grid;gap:16px}
+.card header{display:flex;gap:12px;justify-content:space-between;align-items:start}.card header button{flex:none}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}
+.steps li{background:var(--bg);border-radius:12px;padding:12px 14px;display:grid;gap:2px}
+.steps small{color:var(--soft);font-size:14px}
+.steps b{font:400 26px/1.15 var(--serif);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+@media (min-width:640px){.steps{grid-template-columns:1fr 1fr}}
+#bandchart{display:block;width:100%;height:170px}
+</style>
+<dialog id="card" aria-labelledby="ctitle"><div class="card">
+  <header><h2 id="ctitle"></h2><button id="cclose" type="button">Close</button></header>
+  <p id="csees"></p>
+  <div><p class="quiet" id="cnow" style="margin-bottom:8px"></p><ol class="steps" id="csteps"></ol></div>
+  <div><p class="quiet" id="cchart"></p><canvas id="bandchart" role="img"></canvas></div>
+  <p class="quiet" id="crule"></p>
+  <div class="go"><button id="cshow" type="button">Show this band on the record</button></div>
+</div></dialog>
+
+<script src="record.js"></script>
+</body>
+</html>
