@@ -58,7 +58,7 @@ function readTable(rows) {
 function mean(b, a, len) {
   const c = COL[BANDS[b].id]; let ids = [];
   for (let m = Math.max(0, a); m < Math.min(MONTH.length, a + len); m++) for (const i of MONTH[m].clear) if (D[i][c] !== null) ids.push(i);
-  if (ids.some(i => D[i][3] === 'SR')) ids = ids.filter(i => D[i][3] === 'SR');          // never mix the older scanner with surface reflectance
+  ids = ids.some(i => D[i][3] === 'SR') ? ids.filter(i => D[i][3] === 'SR') : ids.filter(i => T[i] < 19);   // never mix the older scanner with surface reflectance; from 1991, when plants arrive, use surface reflectance only
   return ids.length ? { v: ids.reduce((s, i) => s + D[i][c], 0) / ids.length, ids } : null;
 }
 const stepOf = (b, v) => Math.round(clamp(v / (BANDS[b].id === 'temp' ? WARM : FULL), 0, 1) * S.reach);
