@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Our grants in squares</title>
+<!-- The squares on the Grants page, gerslab.cahnr.uconn.edu/research. One square is $10,000. To add or change a grant, edit the two lists below; the squares follow by themselves. -->
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap">
+<style>
+html{background:#fff;-webkit-text-size-adjust:100%}
+body{margin:0;font:400 16.5px/1.55 'IBM Plex Sans',Arial,sans-serif;color:#0b1633;overflow-x:hidden}
+h1,h2,h3,p,ul{margin:0;padding:0}
+a{color:#0a3a8c}a:hover{color:#e4002b}
+:focus-visible{outline:3px solid #e4002b;outline-offset:3px}
+.wrap{box-sizing:border-box;max-width:1240px;margin:0 auto;padding:0 24px}
+.quiet{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+/* the page of the website writes the title and first words itself, on top of this picture; here they only keep the space */
+.head h1{font-size:clamp(44px,4.6vw,64px);line-height:1.1;font-weight:600}
+.framed .head{visibility:hidden}
+.name{font-size:18px}.name strong{font-weight:600}.name span{color:#51607d}
+.field+.field{margin-top:26px}svg{display:block;width:100%;height:auto;margin-top:10px;overflow:visible}svg path.hit{cursor:pointer}
+.told{margin-top:20px;line-height:1.45;min-height:80px}.told p:first-child{font-weight:600;font-size:18px}.told p+p{color:#3c4a68}
+.wrap{padding-top:2px;padding-bottom:4px}
+@media(max-width:820px){.told{min-height:132px}}
+</style>
+<script>if(self!==top)document.documentElement.className='framed'</script>
+</head>
+<body>
+<div class="wrap">
+<div id="box"></div>
+<div class="told" aria-live="polite"><p></p><p></p></div>
+</div>
+<script>
+// color, title, people, funder, total, part led as PI or institutional PI, UConn's share where the CV lists one, dates
+const ACTIVE = [
+  ["#ffb84d", "Identifying early warning signals of marsh collapse to inform proactive restoration of Long Island Sound coastal wetlands", "PI: Z. Zhu", "EPA/Long Island Sound Study", 909250, 909250, null, "Awarded"],
+  ["#2f6fe0", "Enhancing Spatial and Temporal Capabilities of NASA HLS and SLI Data", "PI: Z. Zhu", "NASA", 935536, 935536, null, "Sep 2026 – Aug 2030"],
+  ["#7cc4e8", "Operational Cloud Detection Algorithm for NASA’s Harmonized Landsat Sentinel-2", "PI: Z. Zhu", "NASA", 119695, 119695, null, "Sep 2025 – Aug 2027"],
+  ["#ff6f1f", "Advancing coastal wetland restoration outcomes: examining temporal trajectories and spatial variation of past management scale interventions across the Long Island Sound", "PI: B. Lawrence. Co-PI: Z. Zhu", "EPA/Long Island Sound Study", 838517, 0, null, "Jan 2025 – Dec 2026"],
+  ["#7b5cc4", "Mapping understory vegetation change using animal- and space-borne sensors", "PI: Z. Zhu", "USDA", 60000, 60000, null, "Oct 2024 – Sep 2027"],
+  ["#1f7a4d", "Collaborative Research: BoCP-Implementation: Estimating the extinction risk of biodiversity with a time-based dynamic system", "PI (UConn): Z. Zhu. PI (Temple University): S.B. Hedges", "NSF", 1952698, 961763, 961763, "Oct 2023 – Sep 2027"],
+  ["#e4002b", "IUCRC Phase I Grant University of Connecticut: Center for Weather Innovation, Smart Energy and Resilience (WISER)", "PI: E. Anagnostou. Senior Personnel: Z. Zhu", "NSF", 750000, 0, null, "Jan 2023 – Dec 2027"],
+  ["#000e2f", "An Alkalinity and Inorganic Blue Carbon Monitoring System: Crediting Wetland-to-Ocean Lateral Fluxes in Carbon Markets and Inventories", "PI: Kevin Kroeger. Institutional PI: Z. Zhu", "NASA", 1199695, 182743, 182743, "Jan 2024 – Jan 2027"]
+].map(g => ({ color: g[0], title: g[1], who: g[2], from: g[3], total: g[4], led: g[5], uconn: g[6], years: g[7], note: '' }));
+// the same for past grants, all in gray, with a note
+const PAST = [
+  ["Shoreline Security: Revealing the Impact of Coastal Resilience on Home Values Post-Natural Disasters through Remote Sensing of Tidal Marsh Dynamics", "PI: C. Towe. Co-PI: Z. Zhu", "UConn Research Excellence Program", 48474, 0, null, "Jul 2025 – Jun 2026", ""],
+  ["High-performance computing (HPC) cluster", "PI: Z. Zhu and S. Steinbach", "UConn CAHNR Equipment Grant", 107453, 107453, null, "2021–2025", ""],
+  ["Water-use and Land-cover change detection using ECOSTRESS and OpenET", "PI: Y. Yang. Institutional PI: Z. Zhu", "NASA", 388237, 120076, 120076, "Jan 2023 – Dec 2025", ""],
+  ["Estimating roadside tree risk to grid resilience and reliability using PlanetScope time series", "PI: Z. Zhu", "Eversource", 88000, 88000, null, "Sep 2023 – Aug 2025", ""],
+  ["A Sample-based Approach for Analyzing the Driver of Coastal Tidal Wetland Changes", "PI: Z. Zhu", "USGS", 29994, 29994, null, "Jul 2023 – Jun 2026", ""],
+  ["Maintenance and Continuation of NASA’s Black Marble Nighttime Lights Product Suite from Suomi-NPP and NOAA-20 VIIRS", "PI: Z. Wang. Institutional PI: Z. Zhu", "NASA", 689856, 234578, 234578, "2021–2025", ""],
+  ["High-resolution Water Use Efficiency Mapping Connecticut: Integration of Novel Remote Sensing Data and the State-of-the-Art Numerical Modeling", "PI: Y. Wang. Co-PI: Z. Zhu", "USGS", 30000, 0, null, "Sep 2024 – Aug 2025", ""],
+  ["Improvements of QA Band and New Science Data Layers Proposed for the NASA Harmonized Landsat and Sentinel-2 Product", "PI: Z. Zhu", "NASA", 299950, 299950, null, "Apr 2023 – Mar 2025", ""],
+  ["Mapping changes in deciduous forest understory vegetation using remotely sensed data", "PI: Z. Zhu. Co-PI: C. Rittenhouse", "McIntire-Stennis Capacity Grant", 59995, 59995, null, "2021–2024", ""],
+  ["WATCH: Wide Area Terrestrial Change Hypercube", "Institutional PI: Z. Zhu", "IARPA", 14166466, 567967, 567967, "2020–2024", ""],
+  ["Evaluating Coastal Tidal Wetland Change in the Conterminous United States", "PI: Z. Zhu", "National Wildlife Refuge System", 84996, 84996, null, "Jul 2022 – Sep 2023", ""],
+  ["Green energy development and carbon mitigation potential of forests and working lands", "PI: A. Morzillo. Co-PI: Z. Zhu", "Eversource", 49999, 0, null, "2021–2023", ""],
+  ["Assessing Forest Risk to Infrastructure Using Remotely Sensed Imagery", "PI: Z. Zhu", "Eversource", 207094, 207094, null, "2020–2023", ""],
+  ["Improving land cover classification and land change detection for LCMAP", "PI: Z. Zhu", "USGS", 349758, 349758, null, "2019–2024", ""],
+  ["Toward Near Real-time Monitoring and Characterization of Land Surface Change for the Conterminous US", "PI: Z. Zhu", "USGS-NASA Landsat Science Team Program", 870381, 870381, null, "2019–2023", ""],
+  ["A Moderate Spatial Resolution Data Record of 21st Century Global Land Cover, Land Use, and Land Cover Change", "PI: M. Friedl. Collaborator: Z. Zhu", "NASA Making Earth System Data Records for Use in Research Environments", 4039454, 0, null, "2018–2023", ""],
+  ["Detection and Characterization of Coastal Tidal Wetland Change", "PI: Z. Zhu", "USGS", 103019, 103019, null, "2019–2022", ""],
+  ["IUCRC Planning Grant University of Connecticut: Center for Weather Innovation, Smart Energy and Resilience (WISER)", "PI: E. Anagnostou. Contributor: Z. Zhu", "NSF", 20000, 0, null, "2021–2022", ""],
+  ["Estimation of Young Forest and Shrubland Habitat in Connecticut", "PI: C. Rittenhouse. Co-PI: Z. Zhu", "Department of Energy and Environmental Protection (DEEP)", 181367, 0, null, "2019–2021", ""],
+  ["Mapping and Characterizing Human Activity Changes using NASA Black Marble Product Suite", "Institutional PI: Z. Zhu", "NASA", 116338, 116338, null, "2019–2021", ""],
+  ["NASA’s Black Marble Standard Product Suite: Algorithm Refinement Effort", "PI: M. Roman. Collaborator: Z. Zhu", "NASA the Science of TERRA, AQUA, and SUOMI NPP", 862698, 0, null, "2017–2020", ""],
+  ["Quantifying Cotton Water Stress Using Unmanned Aerial Systems and Satellite Remote Sensing", "PI: W. Guo. Co-I: Z. Zhu", "The Climate Corp", 130000, 0, null, "2018–2019", ""],
+  ["Toward Near Real-time Monitoring and Characterization of Land Surface Change for the Conterminous US", "PI: Z. Zhu", "USGS-NASA Landsat Science Team Program", 1062069, 1062069, null, "2017–2022", "Discontinued after leaving Texas Tech University in Dec. 2018"],
+  ["Algorithm Improvement, Near Real-time Monitoring, and New Change Product Designed for the LCMAP Initiative", "PI: Z. Zhu", "USGS Great Plains Cooperative Ecosystem Studies Unit (CESU) Program", 283045, 283045, null, "2017–2021", "Discontinued after leaving Texas Tech University in Dec. 2018"],
+  ["A Historically Consistent and Broadly Applicable MRV System Based on Lidar Sampling and Landsat Time-series", "PI: W. Cohen. Consultant: Z. Zhu", "NASA Carbon Monitoring System", 2180302, 0, null, "2013–2016", ""]
+].map(g => ({ color: '#868e9b', title: g[0], who: g[1], from: g[2], total: g[3], led: g[4], uconn: g[5], years: g[6], note: g[7], past: true }));
+const STEP = 12, SIDE = 10, usd = v => '$' + v.toLocaleString('en-US'), squares = v => Math.round(v / 10000);
+// The line around one grant: walk along the sides that no other square of the same grant shares.
+function outline(cells) {
+  const next = {}, has = (c, r) => cells.has(c + ',' + r), put = (a, b, c, d) => { next[a + ',' + b] = [c, d]; };
+  cells.forEach(k => {
+    const [c, r] = k.split(',').map(Number);
+    if (!has(c, r - 1)) put(c, r, c + 1, r);
+    if (!has(c + 1, r)) put(c + 1, r, c + 1, r + 1);
+    if (!has(c, r + 1)) put(c + 1, r + 1, c, r + 1);
+    if (!has(c - 1, r)) put(c, r + 1, c, r);
+  });
+  const start = Object.keys(next)[0]; let at = start, d = 'M' + start.split(',').map(v => v * STEP).join(' ');
+  do { const to = next[at]; d += 'L' + to[0] * STEP + ' ' + to[1] * STEP; at = to.join(','); } while (at !== start);
+  return d + 'Z';
+}
+const size = g => Math.max(1, squares(g.total));
+// The squares of one grant: filled for the part led as PI or institutional PI, then dots for the rest.
+function draw(g, place) {
+  const n = size(g), led = squares(g.led), cells = new Set(); let full = '', tint = '', dots = '';
+  for (let j = 0; j < n; j++) {
+    const [c, r] = place(j), x = c * STEP + 1, y = r * STEP + 1, box = 'M' + x + ' ' + y + 'h' + SIDE + 'v' + SIDE + 'h-' + SIDE + 'z';
+    cells.add(c + ',' + r);
+    if (j < led) full += box; else { tint += box; dots += 'M' + (x + SIDE / 2) + ' ' + (y + SIDE / 2) + 'h.01'; }
+  }
+  return { g, full, tint, dots, edge: outline(cells), move: '' };
+}
+// Active grants: one band. Columns run down, then up, so each color stays in one piece.
+function band(list, cols) {
+  const rows = Math.ceil(list.reduce((s, g) => s + size(g), 0) / cols); let at = 0;
+  return { rows, shapes: list.map(g => { const from = at; at += size(g); return draw(g, j => { const i = from + j, c = Math.floor(i / rows); return [c, c % 2 ? rows - 1 - i % rows : i % rows]; }); }) };
+}
+// Past grants: one block each, largest first, set in stacks that fill the width in as few rows as possible, with no thin strips.
+function blocks(list, cols) {
+  const all = list.slice().sort((a, b) => size(b) - size(a)), N = all.length;
+  const tall = (i, k, w) => { let h = k - 1; for (let j = i; j < i + k; j++) h += Math.ceil(size(all[j]) / w); return h; };
+  for (let rows = Math.ceil(all.reduce((s, g) => s + size(g), 0) / cols); ; rows++) {
+    const best = Array(N + 1).fill(null); best[N] = { sum: -1 };
+    for (let i = N - 1; i >= 0; i--) for (let k = 1; i + k <= N; k++) {
+      if (!best[i + k]) continue;
+      let w = 1; while (w <= cols && (tall(i, k, w) > rows || size(all[i]) / w > 1.7 * w + 1)) w++;
+      const sum = w + 1 + best[i + k].sum; if (sum <= cols && (!best[i] || sum < best[i].sum)) best[i] = { sum, k, w };
+    }
+    if (!best[0]) continue;
+    const stacks = []; for (let i = 0; i < N; i += best[i].k) stacks.push({ i, ...best[i] });
+    const side = stacks.length > 1 ? 1 + (cols - best[0].sum) / (stacks.length - 1) : 0, shapes = []; let x = 0;
+    stacks.forEach(({ i, k, w }) => {
+      const down = k > 1 ? 1 + (rows - tall(i, k, w)) / (k - 1) : 0; let y = 0;
+      for (let j = i; j < i + k; j++) { const s = draw(all[j], n => [n % w, Math.floor(n / w)]); s.move = 'translate(' + (x * STEP).toFixed(1) + ' ' + (y * STEP).toFixed(1) + ')'; shapes.push(s); y += Math.ceil(size(all[j]) / w) + down; }
+      x += w + side;
+    });
+    return { rows, shapes };
+  }
+}
+
+const box = document.getElementById('box'), told = document.querySelectorAll('.told p'); let pick = null, cols = 0, laid = [];
+const share = g => g.uconn ? 'UConn share ' + usd(g.uconn) : '', count = l => l.reduce((s, g) => s + squares(g.led), 0).toLocaleString('en-US') + ' are filled and ' + l.reduce((s, g) => s + size(g) - squares(g.led), 0).toLocaleString('en-US') + ' have a dot.', sum = l => l.reduce((s, g) => s + size(g), 0).toLocaleString('en-US'), about = l => 'about $' + Math.round(l.reduce((s, g) => s + g.total, 0) / 1e6) + ' million';
+const NAMES = [['Active', ', ' + ACTIVE.length + ' grants, ' + about(ACTIVE), sum(ACTIVE) + ' squares in ' + ACTIVE.length + ' colors, one color for each active grant. ' + count(ACTIVE)], ['Past', ', ' + PAST.length + ' grants since 2013, ' + about(PAST), sum(PAST) + ' gray squares, with a line around each of the ' + PAST.length + ' past grants. ' + count(PAST)]];
+function say() {
+  const p = pick; told[0].textContent = p ? p.title : 'Which grant is it?';
+  told[1].textContent = p ? [p.from, usd(p.total) + (share(p) ? ' (' + share(p) + ')' : ''), p.years, p.note, p.who].filter(Boolean).join('. ') : 'Point to a block of squares, or tap it, to see. The largest is WATCH, a $14.2 million IARPA project, with $567,967 to UConn.';
+}
+function paint() {
+  laid.forEach(l => l.shapes.forEach(s => { s.el.setAttribute('opacity', pick && pick !== s.g ? .25 : 1); s.hit.setAttribute('stroke', pick === s.g ? '#0b1633' : s.g.past ? '#3c4a68' : 'none'); s.hit.setAttribute('stroke-width', pick === s.g ? 3 : 1.6); if (pick === s.g) s.hit.parentNode.append(s.hit); })); say();
+}
+function choose(g) { if (pick === g) return; pick = g; paint(); }
+function build() {
+  const wide = box.clientWidth, c = Math.round(wide / (wide > 900 ? 12 : wide > 560 ? 10 : 7.6)); if (!wide || c === cols) return; cols = c; laid = [band(ACTIVE, cols), blocks(PAST, cols)];
+  box.innerHTML = laid.map((l, i) => '<div class="field"><p class="name"><strong>' + NAMES[i][0] + '</strong><span>' + NAMES[i][1] + '</span></p><svg viewBox="0 0 ' + cols * STEP + ' ' + l.rows * STEP + '" role="img" aria-label="' + NAMES[i][2] + '">' + l.shapes.map(s => '<g transform="' + s.move + '"><path d="' + s.full + '" fill="' + s.g.color + '"/><path d="' + s.tint + '" fill="' + s.g.color + '" fill-opacity=".16"/><path d="' + s.dots + '" fill="none" stroke="' + s.g.color + '" stroke-width="4.4" stroke-linecap="round"/></g>').join('') + '<g>' + l.shapes.map(s => '<path class="hit" d="' + s.edge + '" transform="' + s.move + '" fill="#fff" fill-opacity="0" stroke-linejoin="miter"/>').join('') + '</g></svg></div>').join('');
+  [...box.querySelectorAll('svg')].forEach((v, i) => { const gs = [...v.children]; laid[i].shapes.forEach((s, k) => { s.el = gs[k]; s.hit = gs[gs.length - 1].children[k]; }); laid[i].shapes.forEach(s => { s.hit.addEventListener('pointerenter', () => choose(s.g)); s.hit.addEventListener('click', () => choose(s.g)); }); });
+  paint();
+}
+box.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') { pick = null; paint(); } });
+new ResizeObserver(build).observe(box); build();
+</script>
+</body>
+</html>

@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>From space to the Young Building</title>
+<!-- The flight at the top of the Team page, gerslab.cahnr.uconn.edu/our-team. Pictures: NASA VIIRS, NASA HLS, USDA NAIP, CT ECO aerial photos and lidar. -->
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap">
+<style>
+html{background:#000e2f;-webkit-text-size-adjust:100%}
+body{margin:0;font:400 16.5px/1.55 'IBM Plex Sans',Arial,sans-serif;color:#0b1633;overflow-x:hidden}
+h1,h2,h3,p,ul{margin:0;padding:0}
+a{color:#0a3a8c}a:hover{color:#e4002b}
+:focus-visible{outline:3px solid #e4002b;outline-offset:3px}
+.wrap{box-sizing:border-box;max-width:1240px;margin:0 auto;padding:0 24px}
+.quiet{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+/* the page of the website writes the title and first words itself, on top of this picture; here they only keep the space */
+.head h1{font-size:clamp(44px,4.6vw,64px);line-height:1.1;font-weight:600}
+.framed .head{visibility:hidden}
+.camp{position:relative;min-height:640px;box-sizing:border-box;padding:34px 0 38px;display:flex;flex-direction:column;justify-content:center}.campin{position:relative;z-index:1;width:100%;box-sizing:border-box;max-width:1240px;pointer-events:none}
+.pic{position:absolute;left:0;top:0;width:100%;height:100%}.pic canvas,.pic img{position:absolute;left:0;top:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .9s ease-out}.pic .on{opacity:1}.pic img{object-fit:cover;object-position:62% 72%}
+.pic::after{content:"";position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;background:linear-gradient(180deg,#000e2f 0,rgba(0,14,47,.0) 66px),linear-gradient(90deg,rgba(0,14,47,.90) 0,rgba(0,14,47,.80) max(50% - 330px,280px),rgba(0,14,47,.40) max(50% - 150px,430px),rgba(0,14,47,0) max(50% + 40px,600px))}
+.words{max-width:clamp(350px,31vw,430px)}
+.gauge{position:relative;margin-top:22px;width:260px;pointer-events:auto}.gauge::before{content:"";position:absolute;left:9px;top:25px;bottom:25px;width:2px;background:rgba(255,255,255,.42)}
+.gauge button{position:relative;display:flex;align-items:center;gap:16px;width:100%;height:50px;padding:0 8px 0 0;border:0;border-radius:4px;background:none;color:#d5e0f0;font:inherit;font-size:15px;line-height:1.3;text-align:left;cursor:pointer}.gauge b{display:block;font-size:17.5px;font-weight:600;color:#fff}.gauge button:hover b,.gauge button[aria-current] b{color:#ffb84d}
+.gauge i{flex:none;box-sizing:border-box;width:12px;height:12px;margin:0 4px;border:2px solid #fff;border-radius:50%;background:#000e2f}.gauge em{position:absolute;left:3px;top:18px;width:14px;height:14px;border-radius:50%;background:#ffb84d;box-shadow:0 0 0 5px rgba(255,184,77,.26);transform:translateY(calc(var(--at,0)*50px));pointer-events:none}
+.gauge button:focus-visible{outline:2px solid #ffb84d;outline-offset:2px}.flat .gauge{display:none}
+.pin{position:absolute;left:0;top:0;width:0;height:0;z-index:1;opacity:0;transition:opacity .5s;pointer-events:none}.pin div{position:absolute;left:0;bottom:0;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center}.pin b{background:#ffb84d;color:#0b1633;font-size:17px;font-weight:600;line-height:1;padding:8px 13px 9px;border-radius:3px;white-space:nowrap}.pin i{width:2px;height:40px;background:#ffb84d}
+.cap{position:absolute;right:24px;bottom:15px;z-index:1;font-size:15px;line-height:1.4;color:#fff;opacity:0;transition:opacity .9s;pointer-events:none;background:rgba(0,14,47,.66);padding:4px 11px 5px;border-radius:3px}.landed .pin,.landed .cap{opacity:1}
+.camp{min-height:100vh;background:#000e2f;color:#fff;overflow:hidden}
+.pic::after{background:linear-gradient(180deg,#000e2f 0,rgba(0,14,47,0) 66px),linear-gradient(90deg,rgba(0,14,47,.90) 0,rgba(0,14,47,.80) max(50% - 330px,280px),rgba(0,14,47,.40) max(50% - 150px,430px),rgba(0,14,47,0) max(50% + 40px,600px))}
+.campin{padding:0 24px;margin:0 auto}.head p{margin-top:14px;font-size:19px;line-height:1.5;text-wrap:pretty}
+@media(max-width:878px){.camp{min-height:0;padding:44px 0 34px;justify-content:flex-start}.pic{order:2;position:relative;height:clamp(420px,112vw,560px);margin-top:26px}.pic::after{background:linear-gradient(180deg,#000e2f 0,rgba(0,14,47,0) 54px)}.words{max-width:620px}.campin{order:1}.low{order:3}.gauge{margin-top:18px}.cap{right:auto;left:0;bottom:0;border-radius:0;max-width:100%;box-sizing:border-box;padding:7px 24px 8px;font-size:14.5px}.pin b{font-size:15px;padding:6px 10px 7px}.pin i{height:28px}}
+@media(max-width:878px){.camp{min-height:100vh}.pic{flex:1 0 auto}}
+@media(prefers-reduced-motion:reduce){.pic canvas,.pin,.cap{transition:none}}
+</style>
+<script>if(self!==top)document.documentElement.className='framed'</script>
+</head>
+<body>
+<section class="camp" aria-label="The flight from space to the Young Building">
+<div class="pic"><canvas role="img" aria-label="The Young Building at UConn from the air on June 21, with its windows lit and the sun rising right behind it"></canvas>
+<div class="pin" aria-hidden="true"><div><b>GERS Laboratory</b><i></i></div></div>
+<p class="cap">June 21, 5:27 am. On the longest day, the sun comes up right behind our building.</p></div>
+<div class="campin"><div class="words head" aria-hidden="true"><h1>Our team</h1><p>You will find us in the Young Building at the University of Connecticut, in Storrs. We are part of the Department of Natural Resources and the Environment.</p></div></div>
+<div class="campin low"><div class="gauge" role="group" aria-label="Fly from space to the Young Building">
+<button type="button"><i></i><span><b>From space</b>NASA VIIRS, 375 m pixels</span></button>
+<button type="button"><i></i><span><b>Connecticut</b>NASA HLS, 30 m pixels</span></button>
+<button type="button"><i></i><span><b>UConn</b>USDA NAIP, 30 cm pixels</span></button>
+<button type="button"><i></i><span><b>Young Building</b>CT ECO lidar, in 3D</span></button>
+<em aria-hidden="true"></em></div></div>
+</section>
+<script src="team/young.js"></script>
+<script>
+const SRC = { a: 'team/space.webp', b: 'team/connecticut.webp', h: 'team/storrs-30m.webp', d: 'team/storrs-air.webp', e: 'team/campus.webp', p: 'team/campus-close.webp', q: 'team/building.webp', heights: 'team/heights.json' };
+const $ = s => document.querySelector(s), camp = $('.camp'), cv = $('canvas'), gauge = $('.gauge'), pin = $('.pin'); let ready = false, seen = false, begun = false, used = false, still = null;
+const Y = new GERS_YOUNG(cv, SRC, { small: cv.clientWidth < 700 || (navigator.deviceMemory || 8) < 4, onfirst: () => cv.classList.add('on'), onready: () => { ready = true; begin(); }, onfail: poster, onmove: move });
+function fit() { const w = cv.clientWidth, h = cv.clientHeight, wide = w > 878; Y.layout(w, h, w * (wide ? .62 : .5), h * (wide ? .735 : .73)); }
+function begin() { if (!ready || !seen || begun) return; begun = true; setTimeout(() => { if (!used) Y.go(1); }, Y.still ? 0 : 900); }
+function move(y) {
+  const s = [0, 1, 2, 3].map(i => y.stop(i)); let k = 0; while (k < 2 && y.s > s[k + 1]) k++; const at = k + Math.min(1, Math.max(0, (y.s - s[k]) / (s[k + 1] - s[k])));
+  gauge.style.setProperty('--at', at.toFixed(3)); gauge.querySelectorAll('button').forEach((b, i) => { if (Math.abs(at - i) < .03) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
+  camp.classList.toggle('landed', y.s > .992); const q = y.s > .9 && y.spot(-31, .6, 13.5); if (q) put(q[0], q[1]);
+}
+function put(x, y) {
+  const b = pin.querySelector('b'), h = b.offsetWidth / 2, W = pin.parentElement.clientWidth, s = Math.max(12 + h - x, 0) + Math.min(W - 12 - h - x, 0);
+  pin.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`; b.style.transform = `translateX(${Math.max(8 - h, Math.min(h - 8, s)).toFixed(1)}px)`;
+}
+function poster() {                                                          // no 3D in this browser: a picture of the last view
+  if (still) return; still = document.createElement('img'); still.alt = cv.getAttribute('aria-label');
+  still.onload = () => { still.classList.add('on'); new ResizeObserver(() => { const w = still.clientWidth, h = still.clientHeight, k = Math.max(w / 1000, h / 445); put((w - 1000 * k) * .62 + 493 * k, (h - 445 * k) * .72 + 273.5 * k); }).observe(still); };
+  still.src = 'team/sunrise.webp'; cv.style.display = 'none'; cv.after(still); camp.classList.add('flat', 'landed');
+}
+if (!Y.dead) {
+  new ResizeObserver(fit).observe(cv); fit(); new IntersectionObserver(e => { if (e.some(x => x.isIntersecting)) { seen = true; begin(); } }, { threshold: .3 }).observe(cv);
+  gauge.querySelectorAll('button').forEach((b, i) => b.addEventListener('click', () => { used = true; if (ready) Y.go(Y.stop(i)); }));
+  camp.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; const r = cv.getBoundingClientRect(); Y.aim((e.clientX - r.left) / r.width * 2 - 1, (e.clientY - r.top) / r.height * 2 - 1); });
+  document.documentElement.addEventListener('pointerleave', () => Y.aim(0, 0));
+}
+</script>
+</body>
+</html>

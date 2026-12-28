@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Today</title>
+<!-- The red line for today on the Grants page. It lies over the time bars and moves by itself. The address says which years the bars cover: today.html?2023-2031 -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@600&amp;display=swap">
+<style>
+html,body{margin:0;height:100%;background:transparent;overflow:hidden}
+div{position:absolute;top:66px;bottom:0;width:2px;margin-left:-1px;background:#e4002b}
+span{position:absolute;top:0;transform:translateX(-50%);color:#c40025;font:600 15.5px/24px 'IBM Plex Sans',Arial,sans-serif}
+</style>
+</head>
+<body><span>Today</span><div></div>
+<script>
+const [a, b] = (location.search.slice(1) || '2023-2031').split('-').map(Number), now = new Date(), y = now.getFullYear(), first = new Date(y, 0, 1);
+const at = Math.min(100, Math.max(0, (y + (now - first) / (new Date(y + 1, 0, 1) - first) - a) / (b - a) * 100)).toFixed(2) + '%';
+document.querySelectorAll('span,div').forEach(e => { e.style.left = at; });
+</script>
+</body>
+</html>

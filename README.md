@@ -1,30 +1,27 @@
-# The Landsat record
+# Four moving parts of the GERS Laboratory website
 
-One 30-meter Landsat pixel in the Wax Lake Delta, Louisiana, as a music record you can play.
+The website runs on WordPress (UConn Aurora), which takes program code out of its pages. These four parts need a little code, so they live here, and the pages show them in a frame.
 
-- One turn of the record is one year, from 1972 at the center to 2026 at the edge.
-- Each of the 1,919 colored pieces is one satellite image.
-- Seven spectral bands play seven instruments. A higher value plays a higher note.
-- Visitors can change the instruments, the scale, the speed and the echo.
+| File | Page | What it is |
+| --- | --- | --- |
+| `maps.html` | [Maps](https://gerslab.cahnr.uconn.edu/science-products/) | Eight maps to look at and open |
+| `grants.html` | [Grants](https://gerslab.cahnr.uconn.edu/research/) | One square is $10,000: all active and past grants |
+| `today.html` | [Grants](https://gerslab.cahnr.uconn.edu/research/) | The red line for today, over the time bars |
+| `tools.html` | [Tools](https://gerslab.cahnr.uconn.edu/tools/) | Our GitHub at night: one star in the sky for each star on GitHub |
+| `team.html` | [Team](https://gerslab.cahnr.uconn.edu/our-team/) | A flight from space to the Young Building |
 
-**Play it:** https://gersl.github.io/landsat-record/
+## How to update
 
-Made for the [Global Environmental Remote Sensing (GERS) Laboratory](https://gerslab.cahnr.uconn.edu/), University of Connecticut.
+Open the file here on GitHub, press the pencil, change it, and press "Commit changes". The website shows the change after about ten minutes.
 
-## Files
+* **A new grant:** add a line to the first list in `grants.html` (or move a line to the second list when the grant has ended). The squares follow by themselves. Then add the grant to the table of the Grants page in WordPress too.
+* **New stars and commits:** change the numbers in the list at the start of `tools/sky.js`, and the date in WordPress (Pages, Tools).
+* **A new map:** add its words, colors and small picture to `maps.html`, and its large picture to the list at the end of that file.
+* **The red line for today** moves by itself.
 
-| File | What it is |
-| --- | --- |
-| `index.html` | the page |
-| `record.js` | the record, the notes and the sound (no libraries needed) |
-| `pixel.json` | the data: date, satellite, clear or cloudy, seven bands and the color of each image |
-| `sounds.json`, `snd/` | the ten instruments |
-| `img/`, `fonts/` | logo, icons and letters |
+The title and the first words of each page are in WordPress, not here.
 
-To try it on your own computer, run `python3 -m http.server` in this folder and open http://localhost:8000.
+## Pictures and data
 
-## Data and credits
-
-- Data: Landsat Collection 2, U.S. Geological Survey, read through the Microsoft Planetary Computer. 1982 to 2026 is surface reflectance and surface temperature. The older scanner images are top-of-atmosphere reflectance.
-- Piano, harp, guitar, flute and cello sounds: [tonejs-instruments](https://github.com/nbrosowsky/tonejs-instruments), CC BY 3.0. The other instruments are computed.
-- Letters: Sorts Mill Goudy and IBM Plex Sans, SIL Open Font License.
+Maps: from the lab's own map products. The satellite background in the near-real-time picture is from Google.
+Team: NASA VIIRS, NASA HLS (Landsat and Sentinel-2), USDA NAIP, and aerial photos and lidar heights from CT ECO.

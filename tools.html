@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Our GitHub at night</title>
+<!-- The night sky at the top of the Tools page, gerslab.cahnr.uconn.edu/tools. The stars and commits are counted in tools/sky.js, in the list at its start. -->
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap">
+<style>
+html{background:#000e2f;-webkit-text-size-adjust:100%}
+body{margin:0;font:400 16.5px/1.55 'IBM Plex Sans',Arial,sans-serif;color:#0b1633;overflow-x:hidden}
+h1,h2,h3,p,ul{margin:0;padding:0}
+a{color:#0a3a8c}a:hover{color:#e4002b}
+:focus-visible{outline:3px solid #e4002b;outline-offset:3px}
+.wrap{box-sizing:border-box;max-width:1240px;margin:0 auto;padding:0 24px}
+.quiet{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+/* the page of the website writes the title and first words itself, on top of this picture; here they only keep the space */
+.head h1{font-size:clamp(44px,4.6vw,64px);line-height:1.1;font-weight:600}
+.framed .head{visibility:hidden}
+.box{position:relative;overflow:hidden;min-height:100vh;background:#000e2f;color:#fff}
+canvas{position:absolute;left:0;top:0;width:100%;height:100%}
+.say{position:relative;padding-top:44px;pointer-events:none}.say a,.say button{pointer-events:auto}
+.head p:nth-of-type(1){margin-top:12px;max-width:400px;font-size:18px;line-height:1.45;color:#dbe4f0}.head p:nth-of-type(2){margin-top:14px;max-width:404px;line-height:1.5}.head p:nth-of-type(3){margin-top:8px;font-size:14.5px;color:#c3d0e4}
+.go{margin-top:18px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px}.go a{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:4px;background:#fff;color:#0b1633;font-weight:600;text-decoration:none}.go a:hover{color:#e4002b}
+@media(max-width:400px){.go{gap:10px 14px}}
+.go button{min-height:30px;padding:0;border:0;border-bottom:1.5px solid #ffb84d;background:none;color:#fff;font:500 15.5px 'IBM Plex Sans',Arial,sans-serif;cursor:pointer}
+.spot{position:absolute;color:#fff;text-decoration:none;border-radius:8px}.spot:hover{color:#fff}.spot:focus-visible{outline:2px solid #ffb84d;outline-offset:2px}
+.spot>span{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;text-align:center;font-size:14.5px;line-height:1.25;font-weight:600;text-shadow:0 0 6px #000e2f,0 0 2px #000e2f}.spot span span{font-weight:400;font-size:13.5px;color:#c3d0e4}
+.card{position:absolute;box-sizing:border-box;padding:16px 18px 14px;border-radius:6px;border-top:4px solid;background:#fff;color:#0b1633;box-shadow:0 10px 34px rgba(0,5,20,.55);font-size:15.5px;line-height:1.45}.card[hidden]{display:none}
+.card b{display:block;font-size:19px;font-weight:600;line-height:1.25;overflow-wrap:anywhere}.card p{margin-top:5px}.card small{display:block;margin-top:8px;font-size:14.5px;color:#51607d}.card div{margin-top:8px;display:flex;gap:20px;font-weight:600}
+</style>
+<script>if(self!==top)document.documentElement.className='framed'</script>
+</head>
+<body>
+<section class="box" aria-label="Our GitHub at night">
+<canvas aria-hidden="true"></canvas>
+<div class="wrap say">
+<div class="head" aria-hidden="true"><h1>Tools</h1><p>Open-source algorithms for satellite time series, and handbooks for people in the lab.</p><p>This is our GitHub at night. Every star in the sky is a star on GitHub, and every lit window is one commit, a saved change to our code.</p><p>486 stars and 1,187 commits, counted in December 2026</p></div>
+<p class="go"><a target="_top" href="https://github.com/orgs/GERSL/repositories?type=all">Open our GitHub</a><button type="button">Pause movement</button></p>
+</div>
+<div id="spots"></div>
+<div class="card" hidden></div>
+</section>
+<script src="tools/sky.js"></script>
+<script>
+const S = window.GERS_SKY, HUB = 'https://github.com/GERSL/', PAPER = 'https://gerslab.cahnr.uconn.edu/publications/#p', PLAY = 'https://gersl.github.io/landsat-record/';
+const many = (n, word) => n.toLocaleString('en-US') + ' ' + word + (n === 1 ? '' : 's'), $ = s => document.querySelector(s), box = $('.box'), say = $('.say'), card = $('.card'), holder = $('#spots'), pause = $('.go button');
+const sky = new S.Sky($('canvas'), 'tools/moon.png'); let plan = null, pick = null, still = matchMedia('(prefers-reduced-motion: reduce)').matches, touch = false, key = '';
+const tool = n => S.TOOLS.find(t => t.name === n) || null;
+function paint() { if (plan) sky.set(plan, tool(pick), still); pause.textContent = still ? 'Start movement' : 'Pause movement'; }
+function fit() {
+  const w = box.clientWidth, top = say.offsetHeight, k = [w, top, innerHeight].join('/'); if (!w || k === key) return; key = k;
+  plan = S.plan(w, top); if (innerHeight > plan.H) { plan.H = innerHeight; plan.ground = plan.H - 36; }   // a taller frame gives more sky
+  box.style.height = plan.H + 'px'; sky.p = null; spots(); show(); paint();   // sky.p = null: draw the stars again, also when only the words got taller
+}
+function spots() {
+  holder.innerHTML = ''; S.ORDER.forEach(n => {
+    const q = tool(n), s = plan.spots[n], w = Math.max(44, s.w + 12), h = Math.max(44, s.h + 10), moon = n === 'landsat-record', a = document.createElement('a'); a.className = 'spot'; a.dataset.n = n; a.target = '_top'; a.href = moon ? PLAY : HUB + n;
+    a.setAttribute('aria-label', n + (moon ? ', play the record' : ' on GitHub, ' + many(q.stars, 'star')) + '. ' + q.what); a.style.cssText = `left:${(s.x - w / 2).toFixed(1)}px;top:${(s.y - h / 2).toFixed(1)}px;width:${w.toFixed(1)}px;height:${h.toFixed(1)}px`;
+    a.innerHTML = `<span style="top:${(h / 2 + s.h / 2 + 7).toFixed(1)}px">${n}<br><span>${moon ? 'play it' : q.stars ? many(q.stars, 'star') : ''}</span></span>`;
+    a.addEventListener('pointerenter', e => { touch = e.pointerType !== 'mouse'; if (!touch) choose(n); }); a.addEventListener('pointerdown', e => { touch = e.pointerType !== 'mouse'; if (!touch) choose(n); });
+    a.addEventListener('focus', () => { if (!touch) choose(n); }); a.addEventListener('click', e => { if (touch && pick !== n) { e.preventDefault(); choose(n); } }); holder.append(a);
+  }); shade();
+}
+function shade() { [...holder.children].forEach(a => { const n = a.dataset.n, q = tool(n); a.firstChild.style.opacity = pick === n ? 1 : pick ? .35 : q.stars > 1 || n === 'landsat-record' ? 1 : .72; }); }
+function choose(n) { if (pick === n) return; pick = n; shade(); show(); paint(); }
+function show() {
+  const t = tool(pick), p = plan; card.hidden = !t; if (!t) return;
+  const s = p.spots[t.name], cw = p.wide ? 304 : Math.min(340, p.W - 32), ch = 148 + Math.ceil(t.what.length / (cw / 8.1)) * 23, years = t.log.map(m => Math.floor((m[0] + S.FIRST[1]) / 12) + S.FIRST[0]), y0 = Math.min(...years), y1 = Math.max(...years);
+  let x = s.x + Math.max(s.w / 2, 40) + 18, y = s.y - ch / 2; if (x + cw > p.W - 16) x = s.x - Math.max(s.w / 2, 40) - 18 - cw; if (!p.wide || x < 16) { x = Math.min(Math.max(16, s.x - cw / 2), p.W - cw - 16); y = s.y + s.h / 2 + 48; if (y + ch > p.H - 12) y = s.y - s.h / 2 - ch - 14; }
+  const second = t.paper ? [PAPER + t.paper, 'Paper'] : t.name === 'landsat-record' ? [PLAY, 'Play it'] : null;
+  card.style.cssText = `left:${x.toFixed(1)}px;top:${Math.max(14, Math.min(y, p.H - ch - 14)).toFixed(1)}px;width:${cw}px;border-top-color:${S.TINT[t.focus]}`;
+  card.innerHTML = `<b>${t.name}</b><p>${t.what}</p><small>${[[t.stars, 'star'], [t.forks, 'fork'], [t.commits, 'commit']].filter(q => q[0]).map(q => many(...q)).join(', ')}<br>${[t.lang, y0 === y1 ? '' + y0 : y0 + ' to ' + y1].filter(Boolean).join('. ')}</small><div><a target="_top" href="${HUB + t.name}">Code</a>${second ? `<a target="_top" href="${second[0]}">${second[1]}</a>` : ''}</div>`;
+}
+document.documentElement.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') choose(null); });
+pause.addEventListener('click', () => { still = !still; paint(); });
+new ResizeObserver(fit).observe(box); new ResizeObserver(fit).observe(say); addEventListener('resize', fit); fit(); paint();
+if (document.fonts) document.fonts.ready.then(() => { fit(); sky.stale = true; sky.once(); });
+</script>
+</body>
+</html>

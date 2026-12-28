@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Eight maps by the GERS Laboratory</title>
+<!-- The moving picture at the top of the Maps page, gerslab.cahnr.uconn.edu/science-products. To add a map: add its words, colors and small picture below, and its large picture in the list at the end. -->
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap">
+<style>
+html{background:#000e2f;-webkit-text-size-adjust:100%}
+body{margin:0;font:400 16.5px/1.55 'IBM Plex Sans',Arial,sans-serif;color:#0b1633;overflow-x:hidden}
+h1,h2,h3,p,ul{margin:0;padding:0}
+a{color:#0a3a8c}a:hover{color:#e4002b}
+:focus-visible{outline:3px solid #e4002b;outline-offset:3px}
+.wrap{box-sizing:border-box;max-width:1240px;margin:0 auto;padding:0 24px}
+.quiet{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+/* the page of the website writes the title and first words itself, on top of this picture; here they only keep the space */
+.head h1{font-size:clamp(40px,4.6vw,64px);line-height:1.1;font-weight:600}
+.framed .head{visibility:hidden}
+.show{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr auto auto;min-height:100vh;position:relative;background:#000e2f;color:#fff;overflow:hidden}.show>*{grid-column:1;min-width:0}
+.pic{grid-row:1/3;position:relative}.pic canvas{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
+.head{grid-row:1;position:relative}.head .wrap{padding-top:54px}.head p{margin-top:12px;font-size:18px;line-height:1.45;color:#dbe4f0;text-wrap:pretty}
+.told{grid-row:2;position:relative;padding:28px 0 26px}.told h2{font-size:26px;line-height:1.24;font-weight:600;text-wrap:balance}.told p{margin-top:8px;line-height:1.5;text-wrap:pretty}.told .go{margin-top:18px;display:flex;flex-wrap:wrap;gap:10px 12px;font-weight:600}
+.b{color:#fff;text-decoration:none;border:1px solid #93a4bd;border-radius:4px;padding:11px 20px}.b.w{background:#fff;border-color:#fff;color:#0b1633}.b:hover{color:#ffb84d}.b.w:hover{color:#e4002b}
+.key{grid-row:3;position:relative;padding:20px 0 0}.pick{grid-row:4;position:relative;padding:20px 0 40px}
+.words{max-width:clamp(370px,36vw,500px)}
+.stack{display:grid}.stack>*{grid-area:1/1;min-width:0}.stack>[data-now=off]{visibility:hidden}
+.colors{display:flex;flex-wrap:wrap;align-content:flex-start;align-items:flex-start;list-style:none;gap:5px 22px;font-size:15px;line-height:1.4;color:#dbe4f0}.colors li{display:inline-flex;align-items:center;gap:8px}.colors span{flex:none;width:12px;height:12px}
+.thumbs{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:14px;align-items:start}
+.thumb{display:block;min-width:0;padding:0;border:0;background:none;color:#fff;font:600 14.5px/1.3 'IBM Plex Sans',Arial,sans-serif;text-align:left;cursor:pointer;opacity:.82;transition:opacity .15s}
+.thumb:hover,.thumb[aria-pressed=true]{opacity:1}.thumb img{display:block;width:100%;height:auto;aspect-ratio:1/.8;object-fit:cover}.thumb span{display:block;padding-top:11px;text-wrap:balance;color:#dbe4f0}.thumb[aria-pressed=true] span{color:#fff;box-shadow:inset 0 3px 0 #e4002b}
+@media(max-width:1180px){.thumbs{gap:10px}.thumb{font-size:13.5px}}
+@media(max-width:878px){.show{grid-template-rows:auto auto auto auto 1fr}.pic{grid-row:2;height:clamp(270px,60vw,430px);margin-top:20px}.pick{grid-row:3;padding:14px 0 4px}.key{grid-row:4;padding:16px 0 0}.told{grid-row:5;padding:24px 0 44px}.words{max-width:none}.thumbs{display:flex;overflow-x:auto;gap:10px;scrollbar-width:none;scroll-snap-type:x proximity;scroll-padding-left:24px}.thumbs::-webkit-scrollbar{display:none}.thumb{flex:0 0 106px;scroll-snap-align:start}}
+@media(prefers-reduced-motion:reduce){.thumb{transition:none}}
+</style>
+<script>if(self!==top)document.documentElement.className='framed'</script>
+</head>
+<body>
+<section class="show" aria-label="Maps">
+<div class="pic"><canvas role="img" aria-label="Night lights around Baghdad and Tehran. Red places became brighter, blue places became dimmer"></canvas></div>
+<div class="head" aria-hidden="true"><div class="wrap"><div class="words"><h1>Maps</h1><p>Eight science products you can open and explore in your browser, made from Landsat, Sentinel-2 and NASA night‑light images.</p></div></div></div>
+<div class="told"><div class="wrap"><div class="words stack">
+<div data-now="on"><h2>Night light change, 2014 to 2022</h2><p>Where the world’s night lights brightened or dimmed, found in daily NASA Black Marble images. The picture shows the region around Baghdad and Tehran.</p><p class="go"><a class="b w" target="_top" href="https://ee-downloading.projects.earthengine.app/view/alan-change">Open this map</a><a class="b" target="_top" href="https://gerslab.cahnr.uconn.edu/publications/#p102">See the Nature paper</a></p></div>
+<div data-now="off"><h2>Land disturbance and its causes, 1988 to 2022</h2><p>What changed the land each year, at 30-meter detail: logging, construction, farming, stress, wind, fire or water. The picture shows Southern California.</p><p class="go"><a class="b w" target="_top" href="https://ee-gers.projects.earthengine.app/view/us-disturbance">Open this map</a><a class="b" target="_top" href="https://gerslab.cahnr.uconn.edu/publications/#p91">Read the paper</a><a class="b" target="_top" href="https://github.com/GERSL/usdist">Data and code</a></p></div>
+<div data-now="off"><h2>Near-real-time disturbance, 2022 to 2023</h2><p>Land disturbance found soon after it happens, in 30-meter Harmonized Landsat and Sentinel-2 images. The picture shows the land around Hartford, Connecticut.</p><p class="go"><a class="b w" target="_top" href="https://gers.users.earthengine.app/view/nrt-conus">Open this map</a><a class="b" target="_top" href="https://gerslab.cahnr.uconn.edu/publications/#p46">Read the paper</a></p></div>
+<div data-now="off"><h2>Tidal wetland disturbance, 1986 to 2020</h2><p>Sudden events, such as hurricanes and land use, told apart from slow pressure such as sea level rise. The picture shows South Florida.</p><p class="go"><a class="b w" target="_top" href="https://gers.users.earthengine.app/view/tidalwetlanddisturbance">Open this map</a><a class="b" target="_top" href="https://gerslab.cahnr.uconn.edu/publications/#p55">Read the paper</a></p></div>
+<div data-now="off"><h2>Tidal wetland cover, 1986 to 2023</h2><p>Tidal marsh, mangrove, tidal flats and open water, year by year beside satellite images. The picture shows the Mississippi River Delta in 2019.</p><p class="go"><a class="b w" target="_top" href="https://gers.users.earthengine.app/view/tidalwetlandcover">Open this map</a><a class="b" target="_top" href="https://gerslab.cahnr.uconn.edu/publications/#p55">Read the paper</a></p></div>
+<div data-now="off"><h2>Florida’s mangroves, 2000 to 2022</h2><p>Healthy, disturbed, recovering and declining mangroves, and how they respond to disturbance. The picture shows the Everglades in 2005.</p><p class="go"><a class="b w" target="_top" href="https://gers.users.earthengine.app/view/mangrove">Open this map</a><a class="b" target="_top" href="https://gerslab.cahnr.uconn.edu/publications/#p84">Read the paper</a></p></div>
+<div data-now="off"><h2>Plants under Connecticut’s trees</h2><p>Barberry, greenbrier, mountain laurel and mixed invasive plants under Connecticut’s forest canopy. The picture shows a forest in southeastern Connecticut.</p><p class="go"><a class="b w" target="_top" href="https://gers.users.earthengine.app/view/understory">Open this map</a><a class="b" target="_top" href="https://gerslab.cahnr.uconn.edu/publications/#p72">Read the paper</a></p></div>
+<div data-now="off"><h2>Habitats of Hispaniola, 1996 to 2022</h2><p>Primary and secondary forest and other land cover in Haiti and the Dominican Republic, at 30-meter detail. The picture shows 2022.</p><p class="go"><a class="b w" target="_top" href="https://gers.users.earthengine.app/view/hispaniola-lc">Open this map</a><a class="b" target="_top" href="https://gerslab.cahnr.uconn.edu/publications/#p87">Read the paper</a><a class="b" target="_top" href="https://doi.org/10.6084/m9.figshare.28100408">Data</a></p></div>
+</div></div></div>
+<div class="key"><div class="wrap stack">
+<ul aria-label="Colors on this map" class="colors" data-now="on"><li><span aria-hidden="true" style="background:#ff2a2a"></span>Brighter</li><li><span aria-hidden="true" style="background:#4668ff"></span>Dimmer</li><li><span aria-hidden="true" style="background:#ffffff"></span>Little change</li></ul>
+<ul aria-label="Colors on this map" class="colors" data-now="off"><li><span aria-hidden="true" style="background:#2d7a45"></span>Logging</li><li><span aria-hidden="true" style="background:#ea3a3a"></span>Construction</li><li><span aria-hidden="true" style="background:#ffff2e"></span>Farming</li><li><span aria-hidden="true" style="background:#8a6a4a"></span>Stress</li><li><span aria-hidden="true" style="background:#8a5aa8"></span>Wind</li><li><span aria-hidden="true" style="background:#f49c4b"></span>Fire</li><li><span aria-hidden="true" style="background:#4a7fc8"></span>Water</li><li><span aria-hidden="true" style="background:#8d94a6"></span>Other</li></ul>
+<ul aria-label="Colors on this map" class="colors" data-now="off"><li><span aria-hidden="true" style="background:#ff7a2f"></span>Confirmed change</li></ul>
+<ul aria-label="Colors on this map" class="colors" data-now="off"><li><span aria-hidden="true" style="background:#f04a3c"></span>Sudden, new cover</li><li><span aria-hidden="true" style="background:#2f63c4"></span>Sudden, new condition</li><li><span aria-hidden="true" style="background:#3f8a5c"></span>Slow, new cover</li><li><span aria-hidden="true" style="background:#8a6440"></span>Slow, new condition</li><li><span aria-hidden="true" style="background:#8a56a4"></span>Outside tidal wetlands</li></ul>
+<ul aria-label="Colors on this map" class="colors" data-now="off"><li><span aria-hidden="true" style="background:#009e73"></span>Tidal marsh</li><li><span aria-hidden="true" style="background:#f0e442"></span>Mangrove</li><li><span aria-hidden="true" style="background:#cc79a7"></span>Mangrove dieback</li><li><span aria-hidden="true" style="background:#e69f00"></span>Tidal flats</li><li><span aria-hidden="true" style="background:#0072b2"></span>Open water</li></ul>
+<ul aria-label="Colors on this map" class="colors" data-now="off"><li><span aria-hidden="true" style="background:#1b7837"></span>Healthy</li><li><span aria-hidden="true" style="background:#7fbf7b"></span>Disturbed</li><li><span aria-hidden="true" style="background:#f7fcb9"></span>Recovering</li><li><span aria-hidden="true" style="background:#fc8d59"></span>Declining</li><li><span aria-hidden="true" style="background:#4575b4"></span>Open water</li></ul>
+<ul aria-label="Colors on this map" class="colors" data-now="off"><li><span aria-hidden="true" style="background:#ffc72c"></span>Barberry</li><li><span aria-hidden="true" style="background:#2f9e5b"></span>Greenbrier</li><li><span aria-hidden="true" style="background:#4a86f0"></span>Mixed invasive</li><li><span aria-hidden="true" style="background:#e4002b"></span>Mountain laurel</li></ul>
+<ul aria-label="Colors on this map" class="colors" data-now="off"><li><span aria-hidden="true" style="background:#f10100"></span>Developed</li><li><span aria-hidden="true" style="background:#1d6533"></span>Primary wet forest</li><li><span aria-hidden="true" style="background:#d3d37d"></span>Primary dry forest</li><li><span aria-hidden="true" style="background:#6ca966"></span>Secondary forest</li><li><span aria-hidden="true" style="background:#ae7229"></span>Shrub and grass</li><li><span aria-hidden="true" style="background:#486da2"></span>Water</li><li><span aria-hidden="true" style="background:#c6e2ff"></span>Wetland</li><li><span aria-hidden="true" style="background:#b3afa4"></span>Other</li></ul>
+</div></div>
+<div class="pick" role="group" aria-label="Choose a map"><div class="wrap thumbs">
+<button type="button" class="thumb" aria-pressed="true"><img src="maps/night-lights-small.webp" alt="" width="320" height="320"><span>Night lights</span></button>
+<button type="button" class="thumb" aria-pressed="false"><img src="maps/disturbance-small.webp" alt="" width="320" height="320"><span>Land disturbance</span></button>
+<button type="button" class="thumb" aria-pressed="false"><img src="maps/near-real-time-small.webp" alt="" width="320" height="320"><span>Near‑real‑time disturbance</span></button>
+<button type="button" class="thumb" aria-pressed="false"><img src="maps/wetland-disturbance-small.webp" alt="" width="320" height="320"><span>Tidal wetland disturbance</span></button>
+<button type="button" class="thumb" aria-pressed="false"><img src="maps/wetland-cover-small.webp" alt="" width="320" height="320"><span>Tidal wetland cover</span></button>
+<button type="button" class="thumb" aria-pressed="false"><img src="maps/mangroves-small.webp" alt="" width="320" height="320"><span>Mangroves under stress</span></button>
+<button type="button" class="thumb" aria-pressed="false"><img src="maps/understory-small.webp" alt="" width="320" height="320"><span>Plants under the trees</span></button>
+<button type="button" class="thumb" aria-pressed="false"><img src="maps/hispaniola-small.webp" alt="" width="320" height="320"><span>Forests of Hispaniola</span></button>
+</div></div>
+<p aria-live="polite" class="quiet"></p>
+</section>
+<script src="maps/wall.js"></script>
+<script>
+// name, words for people who cannot see the picture, large picture, and the point in it (from 0 to 1) that should stay in view
+const MAPS = [
+ { "name": "Night light change, 2014 to 2022", "alt": "Night lights around Baghdad and Tehran. Red places became brighter, blue places became dimmer", "src": "maps/night-lights.webp", "fx": 0.56, "fy": 0.53, "photo": false },
+ { "name": "Land disturbance and its causes, 1988 to 2022", "alt": "The coast of Southern California, with burned land in orange and farmland in yellow", "src": "maps/disturbance.webp", "fx": 0.58, "fy": 0.4, "photo": false },
+ { "name": "Near-real-time disturbance, 2022 to 2023", "alt": "The land around Hartford, Connecticut, and the Connecticut River, with confirmed changes in orange", "src": "maps/near-real-time.webp", "fx": 0.51, "fy": 0.5, "photo": true },
+ { "name": "Tidal wetland disturbance, 1986 to 2020", "alt": "South Florida, with disturbed tidal wetlands in blue, brown and green and other disturbed land in purple", "src": "maps/wetland-disturbance.webp", "fx": 0.53, "fy": 0.62, "photo": false },
+ { "name": "Tidal wetland cover, 1986 to 2023", "alt": "The Mississippi River Delta in 2019, with tidal marsh in green and open water in blue", "src": "maps/wetland-cover.webp", "fx": 0.66, "fy": 0.5, "photo": false },
+ { "name": "Florida’s mangroves, 2000 to 2022", "alt": "The southern tip of the Everglades in 2005, with healthy mangroves in dark green and recovering ones in pale yellow", "src": "maps/mangroves.webp", "fx": 0.48, "fy": 0.42, "photo": false },
+ { "name": "Plants under Connecticut’s trees", "alt": "A forest in southeastern Connecticut, with mountain laurel in red, barberry in yellow and greenbrier in green", "src": "maps/understory.webp", "fx": 0.6, "fy": 0.6, "photo": false },
+ { "name": "Habitats of Hispaniola, 1996 to 2022", "alt": "Haiti and the Dominican Republic in 2022, with forests in green and towns in red", "src": "maps/hispaniola.webp", "fx": 0.5, "fy": 0.47, "photo": false }
+];
+const $ = s => document.querySelector(s), all = s => [...document.querySelectorAll(s)], hero = $('.show'), cv = $('canvas'), words = $('.told .words');
+let pick = 0; const wall = window.GERS_WALL && new GERS_WALL(cv, MAPS, 0);
+function fit() {
+  if (!wall) return; const r = cv.getBoundingClientRect(), q = words.getBoundingClientRect(), tall = matchMedia('(max-width:878px)').matches;
+  wall.layout(cv.clientWidth, cv.clientHeight, tall ? 0 : q.right - r.left - 26, tall);
+}
+new ResizeObserver(fit).observe(cv); new ResizeObserver(fit).observe(words); fit();
+hero.addEventListener('pointermove', e => { if (!wall || e.pointerType !== 'mouse') return; const r = cv.getBoundingClientRect(), y = e.clientY - r.top; if (y < 0 || y > r.height) wall.aim(); else wall.aim(e.clientX - r.left, y); });
+document.documentElement.addEventListener('pointerleave', () => { if (wall) wall.aim(); });
+all('.thumb').forEach((b, i) => {
+  const warm = () => { if (wall) wall.load(i); }; b.addEventListener('pointerenter', warm); b.addEventListener('focus', warm);
+  b.addEventListener('click', () => {
+    if (i === pick) return; pick = i; all('.thumb').forEach((t, k) => t.setAttribute('aria-pressed', k === i));
+    for (const box of ['.told .stack', '.key .stack']) [...$(box).children].forEach((d, k) => { d.dataset.now = k === i ? 'on' : 'off'; });
+    cv.setAttribute('aria-label', MAPS[i].alt); $('.quiet').textContent = 'Showing ' + MAPS[i].name;
+    if (wall) { const r = cv.getBoundingClientRect(), t = b.getBoundingClientRect(); wall.show(i, t.left + t.width / 2 - r.left, cv.clientHeight); }
+  });
+});
+</script>
+</body>
+</html>
